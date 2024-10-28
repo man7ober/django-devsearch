@@ -9,6 +9,7 @@ Hosted on - https://django-devsearch-puce.vercel.app
 ```bash
 pip install virtualenv
 ```
+
 ```bash
 virtualenv env
 ```
@@ -103,10 +104,3 @@ npm i -g vercel
 vercel
 vercel --prod
 ```
-
-
-
-
-
-
-
