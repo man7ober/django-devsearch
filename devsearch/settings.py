@@ -114,10 +114,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # collect all static files
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-# MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
+MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
 
 STATIC_URL = "/static/"
-# MEDIA_URL = '/images/'
+MEDIA_URL = '/images/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static'
@@ -127,14 +127,17 @@ STATICFILES_DIRS = [
 
 # 01 - Modify projects/models and users/models fields then run migration
 
+'''
 upload_to = 'images/projects/'
 default = 'images/projects/default-project.png'
 
 upload_to = 'images/profiles/'
 default = 'images/profiles/default-user.png'
+'''
 
 # 02 - Database - Aiven PostgreSQL
 
+'''
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -145,8 +148,9 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT'),
     }
 }
+'''
 
-# 03A - Option 1 - Storage - AWS S3
+# 03 - Storage - AWS S3
 
 '''
 DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
@@ -157,15 +161,6 @@ AWS_S3_FILE_OVERWRITE = False
 AWS_QUERYSTRING_AUTH = False
 AWS_STORAGE_BUCKET_NAME = 'python-django-devsearch'
 '''
-
-# 03B - Option 2 - Storage - Whitenoises
-
-STORAGES = {
-    # ...
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
 
 # 04 - Comment out SQLite Database, MEDIA_ROOT & MEDIA_URL
 
