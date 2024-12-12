@@ -68,12 +68,12 @@ WSGI_APPLICATION = "devsearch.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
@@ -127,17 +127,14 @@ STATICFILES_DIRS = [
 
 # 01 - Modify projects/models and users/models fields then run migration
 
-'''
-upload_to = "images/projects/"
-default = "images/projects/default-project.png"
+upload_to = 'images/projects/'
+default = 'images/projects/default-project.png'
 
 upload_to = 'images/profiles/'
 default = 'images/profiles/default-user.png'
-'''
 
 # 02 - Database - Aiven PostgreSQL
 
-'''
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -148,7 +145,6 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT'),
     }
 }
-'''
 
 # 03A - Option 1 - Storage - AWS S3
 
@@ -162,9 +158,14 @@ AWS_QUERYSTRING_AUTH = False
 AWS_STORAGE_BUCKET_NAME = 'python-django-devsearch'
 '''
 
-# 03B - Option 2 - Storage - Whitenoise
+# 03B - Option 2 - Storage - Whitenoises
 
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage",
+STORAGES = {
+    # ...
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # 04 - Comment out SQLite Database, MEDIA_ROOT & MEDIA_URL
 
