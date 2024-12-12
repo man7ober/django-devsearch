@@ -109,14 +109,20 @@ STATICFILES_DIRS = [
 
 # ***** DEVELOPMENT - Comment out PRODUCTION*****
 
-'''
+# 01 - Modify projects/models and users/models fields then run migration
+
+upload_to = 'projects/'
+default = 'projects/default-project.png'
+
+upload_to = 'profiles/'
+default = 'profiles/default-user.png'
+
 # 01 - Media Files
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
 MEDIA_URL = '/images/'
-'''
 
-'''
+
 # 02 - SQLite Database
 DATABASES = {
     'default': {
@@ -124,14 +130,14 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-'''
 
-# Uncomment development urlspatterns in urls.py
+# 03 - Uncomment development urlspatterns in urls.py
 
-# -------------------------------------------- #
+# ------------------- xxxxxxxxxxxxxxx ------------------- #
 
 # ***** PRODUCTION - Comment out DEVELOPMENT *****
 
+'''
 # 01 - Modify projects/models and users/models fields then run migration
 
 upload_to = 'images/projects/'
@@ -162,3 +168,4 @@ AWS_SECRET_ACCESS_KEY = str(os.environ.get('AWS_SECRET_ACCESS_KEY'))
 AWS_S3_FILE_OVERWRITE = False
 AWS_QUERYSTRING_AUTH = False
 AWS_STORAGE_BUCKET_NAME = 'python-django-devsearch'
+'''
