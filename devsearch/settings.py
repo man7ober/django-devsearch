@@ -164,11 +164,7 @@ AWS_STORAGE_BUCKET_NAME = 'python-django-devsearch'
 
 # 03B - Option 2 - Storage - Whitenoise
 
-STORAGES = {
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage",
 
 # 04 - Comment out SQLite Database, MEDIA_ROOT & MEDIA_URL
 
