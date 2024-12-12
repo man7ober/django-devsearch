@@ -127,17 +127,14 @@ STATICFILES_DIRS = [
 
 # 01 - Modify projects/models and users/models fields then run migration
 
-'''
 upload_to = 'images/projects/'
 default = 'images/projects/default-project.png'
 
 upload_to = 'images/profiles/'
 default = 'images/profiles/default-user.png'
-'''
 
 # 02 - Database - Aiven PostgreSQL
 
-'''
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -148,7 +145,6 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT'),
     }
 }
-'''
 
 # 03 - Storage - AWS S3
 
