@@ -30,6 +30,7 @@ deactivate
 
 ```bash
 pip install django
+pip install -r requirements.txt # if requirements file is available
 ```
 
 **05 - Create Project**
@@ -87,7 +88,7 @@ pip install boto3
 python manage.py collectstatic
 ```
 
-**14 - Pushed code to Github**
+**14 - Push code to Github**
 
 ```bash
 git init
@@ -97,7 +98,7 @@ git remote <origin>
 git push origin master
 ```
 
-**15 - Deployed on Vercel**
+**15 - Deploy on Vercel**
 
 ```bash
 npm i -g vercel
