@@ -11,12 +11,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-r$a3*p1zea1n$ye7is5na8lsit6&4-9sdvscjxehjkz1dkl)q5"
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".vercel.app", ".now.sh"]
+ALLOWED_HOSTS = [os.environ.get('APP_HOST')]
 
 # Application definition
 
@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "projects.apps.ProjectsConfig",
     "users.apps.UsersConfig",
+    "storages"
 ]
 
 MIDDLEWARE = [
@@ -63,6 +64,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "devsearch.wsgi.application"
 
+# Databases
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'postgres',
+        'USER': os.environ.get('DB_USER'),
+        'PASSWORD': os.environ.get('DB_PASS'),
+        'HOST': os.environ.get('DB_HOST'),
+        'PORT': os.environ.get('DB_PORT')
+    }
+}
+
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
 
@@ -81,7 +95,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
@@ -99,74 +112,29 @@ USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Static files (CSS, JavaScript, Images)
-
-# collect all static files
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = "/static/"
+
 STATICFILES_DIRS = [
     BASE_DIR / 'static'
 ]
 
-# ***** DEVELOPMENT - Comment out PRODUCTION*****
+# Media Files - upload by user
 
-# 01 - Modify projects/models and users/models fields then run migration
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = '/media/'
 
-upload_to = 'projects/'  # projects/models.py
-default = 'projects/default-project.png'
+# AWS Storage Settings
 
-upload_to = 'profiles/'  # users/models.py
-default = 'profiles/default-user.png'
+AWS_STORAGE_BUCKET_NAME = "devsearch-s3-storage"
+AWS_S3_REGION_NAME = "us-east-1"
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
 
-# 02 - Media Files
+STATICFILES_FOLDER = 'STATIC'
+STATICFILES_STORAGE = 'custom_storages.StaticFileStorage'
 
-MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images')
-MEDIA_URL = '/images/'
+MEDIAFILES_FOLDER = 'MEDIA'
+DEFAULT_FILE_STORAGE = 'scustom_storages.MediaFileStorage'
 
-# 03 - SQLite Database
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
-
-# 04 - Uncomment development urlspatterns in urls.py
-
-# ------------------- xxxxxxxxxxxxxxx ------------------- #
-
-# ***** PRODUCTION - Comment out DEVELOPMENT *****
-
-'''
-# 01 - Modify projects/models and users/models fields then run migration
-
-upload_to = 'images/projects/'
-default = 'images/projects/default-project.png'
-
-upload_to = 'images/profiles/'
-default = 'images/profiles/default-user.png'
-
-# 02 - Database - Aiven PostgreSQL
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'defaultdb',
-        'USER': os.environ.get('DB_USER'),
-        'PASSWORD': os.environ.get('DB_PASS'),
-        'HOST': os.environ.get('DB_HOST'),
-        'PORT': os.environ.get('DB_PORT'),
-    }
-}
-
-# 03 - Storage - AWS S3
-
-DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
-STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
-AWS_ACCESS_KEY_ID = str(os.environ.get('AWS_ACCESS_KEY_ID'))
-AWS_SECRET_ACCESS_KEY = str(os.environ.get('AWS_SECRET_ACCESS_KEY'))
-AWS_S3_FILE_OVERWRITE = False
-AWS_QUERYSTRING_AUTH = False
-AWS_STORAGE_BUCKET_NAME = 'python-django-devsearch'
-'''

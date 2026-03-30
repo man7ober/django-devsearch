@@ -98,10 +98,4 @@ git remote <origin>
 git push origin master
 ```
 
-**15 - Deploy on Vercel**
-
-```bash
-npm i -g vercel
-vercel
-vercel --prod
-```
+**15 - Deploy on AWS**
