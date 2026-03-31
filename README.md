@@ -1,8 +1,8 @@
 ## Django - DevSearch
 
-Database - Aiven PostgreSQL
+Database - AWS RDS PostgreSQL
 
-Hosted on - https://django-devsearch-puce.vercel.app
+Hosted on - http://django-devsearch.us-east-1.elasticbeanstalk.com
 
 **01 - Install Virtualenv**
 
