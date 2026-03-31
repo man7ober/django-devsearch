@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = [True if os.environ.get('APP_HOST') == 'localhost' else False]
 
 ALLOWED_HOSTS = [os.environ.get('APP_HOST')]
 
@@ -66,16 +66,24 @@ WSGI_APPLICATION = "devsearch.wsgi.application"
 
 # Databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres',
-        'USER': os.environ.get('DB_USER'),
-        'PASSWORD': os.environ.get('DB_PASS'),
-        'HOST': os.environ.get('DB_HOST'),
-        'PORT': os.environ.get('DB_PORT')
+if os.environ.get('APP_HOST') == 'localhost':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'postgres',
+            'USER': os.environ.get('DB_USER'),
+            'PASSWORD': os.environ.get('DB_PASS'),
+            'HOST': os.environ.get('DB_HOST'),
+            'PORT': os.environ.get('DB_PORT')
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
@@ -112,6 +120,7 @@ USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Static files (CSS, JavaScript, Images)
+
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = "/static/"
 
@@ -126,15 +135,16 @@ MEDIA_URL = '/media/'
 
 # AWS Storage Settings
 
-AWS_STORAGE_BUCKET_NAME = "devsearch-s3-storage"
-AWS_S3_REGION_NAME = "us-east-1"
-AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
-AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
+if os.environ.get('APP_HOST') != 'localhost': # production
+    AWS_STORAGE_BUCKET_NAME = "devsearch-s3-storage"
+    AWS_S3_REGION_NAME = "us-east-1"
+    AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+    AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+    AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
 
-STATICFILES_FOLDER = 'STATIC'
-STATICFILES_STORAGE = 'custom_storages.StaticFileStorage'
+    STATICFILES_FOLDER = 'STATIC'
+    STATICFILES_STORAGE = 'custom_storages.StaticFileStorage'
 
-MEDIAFILES_FOLDER = 'MEDIA'
-DEFAULT_FILE_STORAGE = 'scustom_storages.MediaFileStorage'
+    MEDIAFILES_FOLDER = 'MEDIA'
+    DEFAULT_FILE_STORAGE = 'custom_storages.MediaFileStorage'
 
