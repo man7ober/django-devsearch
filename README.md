@@ -2,7 +2,7 @@
 
 Database - AWS RDS PostgreSQL
 
-Hosted on - http://django-devsearch.us-east-1.elasticbeanstalk.com
+![App Preview](app-preview.png)
 
 **01 - Install Virtualenv**
 
