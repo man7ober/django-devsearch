@@ -2,7 +2,7 @@
 
 Database - AWS RDS PostgreSQL
 
-![App Preview](app-preview.png)
+<img width="1918" height="889" alt="image" src="https://github.com/user-attachments/assets/c70cce40-95e8-4d1d-ade9-9f7b6af2b4df" />
 
 **01 - Install Virtualenv**
 
